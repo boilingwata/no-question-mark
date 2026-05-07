@@ -7,7 +7,6 @@
   const copyStatus = document.querySelector(".copy-status");
   const titleMark = document.querySelector(".title-mark");
   const storageKey = "no-question-mark-theme";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function readSavedTheme() {
     try {
@@ -94,45 +93,40 @@
 
   if (titleMark) {
     const markFrames = ["???", "...?", "-?", "??", "?????????", "?.", "?"];
+    let frameIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
 
-    if (reducedMotion) {
-      titleMark.textContent = markFrames[0];
-    } else {
-      let frameIndex = 0;
-      let characterIndex = 0;
-      let deleting = false;
+    function typeMark() {
+      const currentFrame = markFrames[frameIndex];
 
-      function typeMark() {
-        const currentFrame = markFrames[frameIndex];
+      titleMark.textContent = currentFrame.slice(0, characterIndex) || "?";
 
-        titleMark.textContent = currentFrame.slice(0, characterIndex) || "?";
-
-        if (!deleting && characterIndex < currentFrame.length) {
-          characterIndex += 1;
-          window.setTimeout(typeMark, 90);
-          return;
-        }
-
-        if (!deleting) {
-          deleting = true;
-          window.setTimeout(typeMark, 650);
-          return;
-        }
-
-        if (characterIndex > 1) {
-          characterIndex -= 1;
-          window.setTimeout(typeMark, 55);
-          return;
-        }
-
-        deleting = false;
-        frameIndex = (frameIndex + 1) % markFrames.length;
-        characterIndex = 0;
-        window.setTimeout(typeMark, 120);
+      if (!deleting && characterIndex < currentFrame.length) {
+        characterIndex += 1;
+        window.setTimeout(typeMark, 90);
+        return;
       }
 
-      typeMark();
+      if (!deleting) {
+        deleting = true;
+        window.setTimeout(typeMark, 650);
+        return;
+      }
+
+      if (characterIndex > 1) {
+        characterIndex -= 1;
+        window.setTimeout(typeMark, 55);
+        return;
+      }
+
+      deleting = false;
+      frameIndex = (frameIndex + 1) % markFrames.length;
+      characterIndex = 0;
+      window.setTimeout(typeMark, 120);
     }
+
+    typeMark();
   }
 
   const revealElements = document.querySelectorAll(".reveal");

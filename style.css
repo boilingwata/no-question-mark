@@ -102,20 +102,6 @@ h1 {
   display: inline-block;
   min-width: 9ch;
   color: inherit;
-  text-decoration: line-through;
-  text-decoration-color: var(--bad);
-  text-decoration-thickness: 0.08em;
-}
-
-.title-mark::before {
-  content: "";
-  position: absolute;
-  right: -0.08em;
-  top: 0.12em;
-  bottom: 0.12em;
-  width: 0.06em;
-  background: currentColor;
-  animation: caretBlink 900ms steps(1) infinite;
 }
 
 .title-mark::after {
@@ -126,13 +112,6 @@ h1 {
   top: 48%;
   height: 0.08em;
   background: var(--bad);
-  transform: rotate(-7deg);
-}
-
-@keyframes caretBlink {
-  50% {
-    opacity: 0;
-  }
 }
 
 .tagline {
